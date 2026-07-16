@@ -56,7 +56,8 @@ An input image and text prompt are encoded into visual and text tokens, concaten
 ├── inference_client.py   # llama-server (llama.cpp) client + per-phase timing collection
 ├── run_benchmark.py      # Main experiment runner (models × resolutions × prompts × trials)
 ├── analyze.py            # All paper analyses: power fingerprint, latency model, energy predictor
-├── plot_figures.py       # Generate paper figures from analysis outputs
+├── paper_data.py         # All reported tables/statistics from the camera-ready paper
+├── plot_figures.py       # Generate paper figures from analysis outputs (or paper_data fallback)
 ├── scripts/
 │   └── download_coco.sh  # Download COCO 2017 val images + annotations
 ├── assets/               # Paper figures used in this README
@@ -167,7 +168,13 @@ This produces:
 Then generate the paper figures:
 
 ```bash
-python plot_figures.py
+python plot_figures.py --trial-csv results/trials_rtx3070_<timestamp>.csv
+```
+
+Figures 1, 3, and 4 can also be reproduced **without running any experiments**: when no local results are found, they automatically fall back to the reported numbers from the camera-ready paper, which are all collected in `paper_data.py` (Tables 2–6, power fingerprints, energy decomposition, and predictor statistics). Figures 5 and A3 plot raw per-inference points and therefore require trial-level CSVs.
+
+```bash
+python plot_figures.py   # no experiment data needed for Figures 1/3/4
 ```
 
 ## Citation
