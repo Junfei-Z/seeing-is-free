@@ -65,17 +65,24 @@ An input image and text prompt are encoded into visual and text tokens, concaten
 
 ## Profiled Models
 
-| Model | Vision Encoder | Params | Quant | Token Strategy | Visual Tokens (224²/448²/672²/896²) |
-|---|---|---|---|---|---|
-| InternVL3-1B | InternViT | 1B | Q8_0 | Fixed | 265 / 265 / 265 / 265 |
-| InternVL3-2B | InternViT | 2B | Q4_K_M | Fixed | 265 / 265 / 265 / 265 |
-| Qwen2-VL-2B | Qwen-ViT | 2B | Q4_K_M | Dynamic | 73 / 265 / 585 / 1033 |
-| Qwen2.5-VL-3B | Qwen-ViT | 3B | Q4_K_M | Dynamic | 73 / 265 / 585 / 1033 |
-| Gemma-3-4B | SigLIP | 4B | Q4_K_M | Fixed | 265 / 265 / 265 / 265 |
-| Qwen2.5-VL-7B* | Qwen-ViT | 7B | Q4_K_M | Dynamic | 73 / 265 / 585 / 1033 |
-| InternVL3-8B* | InternViT | 8B | Q4_K_M | Fixed | 265 / 265 / 265 / 265 |
+| Model | Vision Encoder | Params | Quant | Token Strategy | Visual Tokens (224²/448²/672²/896²) | GGUF Download |
+|---|---|---|---|---|---|---|
+| InternVL3-1B | InternViT | 1B | Q8_0 | Fixed | 265 / 265 / 265 / 265 | [🤗 HF](https://huggingface.co/ggml-org/InternVL3-1B-Instruct-GGUF) |
+| InternVL3-2B | InternViT | 2B | Q4_K_M | Fixed | 265 / 265 / 265 / 265 | [🤗 HF](https://huggingface.co/ggml-org/InternVL3-2B-Instruct-GGUF) |
+| Qwen2-VL-2B | Qwen-ViT | 2B | Q4_K_M | Dynamic | 73 / 265 / 585 / 1033 | [🤗 HF](https://huggingface.co/ggml-org/Qwen2-VL-2B-Instruct-GGUF) |
+| Qwen2.5-VL-3B | Qwen-ViT | 3B | Q4_K_M | Dynamic | 73 / 265 / 585 / 1033 | [🤗 HF](https://huggingface.co/ggml-org/Qwen2.5-VL-3B-Instruct-GGUF) |
+| Gemma-3-4B | SigLIP | 4B | Q4_K_M | Fixed | 265 / 265 / 265 / 265 | [🤗 HF](https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF) |
+| Qwen2.5-VL-7B* | Qwen-ViT | 7B | Q4_K_M | Dynamic | 73 / 265 / 585 / 1033 | [🤗 HF](https://huggingface.co/ggml-org/Qwen2.5-VL-7B-Instruct-GGUF) |
+| InternVL3-8B* | InternViT | 8B | Q4_K_M | Fixed | 265 / 265 / 265 / 265 | [🤗 HF](https://huggingface.co/ggml-org/InternVL3-8B-Instruct-GGUF) |
 
 \* Extended models used for the generalizability test (Table 5), enabled with `--extended`.
+
+Each Hugging Face repo provides both the quantized language backbone (e.g. `*-Q4_K_M.gguf`) and the vision projector (`mmproj-*.gguf`) required by `llama-server`. Example:
+
+```bash
+pip install -U "huggingface_hub[cli]"
+hf download ggml-org/InternVL3-1B-Instruct-GGUF --local-dir $VLM_MODEL_DIR
+```
 
 ## Setup
 
