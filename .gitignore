@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Experiment outputs
+data/
+results/
+figures/
+
+# Model weights
+*.gguf
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

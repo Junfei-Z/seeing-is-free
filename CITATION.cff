@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "Seeing is Free, Speaking is Not: Uncovering the True Energy Bottleneck in Edge VLM Inference"
+authors:
+  - family-names: Zhan
+    given-names: Junfei
+  - family-names: Shen
+    given-names: Haoxun
+  - family-names: Guo
+    given-names: Mingang
+  - family-names: Huang
+    given-names: Zixuan
+  - family-names: He
+    given-names: Tengjiao
+year: 2026
+url: "https://junfei-z.github.io/vlm/"
+preferred-citation:
+  type: conference-paper
+  title: "Seeing is Free, Speaking is Not: Uncovering the True Energy Bottleneck in Edge VLM Inference"
+  authors:
+    - family-names: Zhan
+      given-names: Junfei
+    - family-names: Shen
+      given-names: Haoxun
+    - family-names: Guo
+      given-names: Mingang
+    - family-names: Huang
+      given-names: Zixuan
+    - family-names: He
+      given-names: Tengjiao
+  collection-title: "Proceedings of the 34th ACM International Conference on Multimedia (MM '26)"
+  year: 2026
+  url: "https://arxiv.org/abs/2607.09520"
