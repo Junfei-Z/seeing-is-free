@@ -16,6 +16,36 @@ Official code for the ACM MM 2026 paper **"Seeing is Free, Speaking is Not: Unco
 - 📄 Paper: [arXiv:2607.09520](https://arxiv.org/abs/2607.09520)
 - 🌐 Project page & interactive energy calculator: [junfei-z.github.io/vlm](https://junfei-z.github.io/vlm/)
 
+<p align="center">
+  <img src="assets/intro_energy_panel_a.png" width="48%" alt="Energy decomposition: decode dominates 86-97% of total energy"/>
+  <img src="assets/intro_energy_panel_b.png" width="48%" alt="Per-token cost ratio: each output token costs 11-39x more than each input token"/>
+</p>
+<p align="center"><em>Energy anatomy of VLM inference on the RTX 3070 at 448×448. Left: decode dominates at 86–97% of total energy. Right: each output token costs 11–39× more than each input token.</em></p>
+
+## VLM Inference Pipeline
+
+<p align="center">
+  <img src="assets/vlm_pipeline.png" width="95%" alt="VLM inference pipeline: vision encoding, prefill, and autoregressive decode"/>
+</p>
+
+An input image and text prompt are encoded into visual and text tokens, concatenated, and processed by the language model in two phases: a **compute-bound parallel prefill** followed by a **memory-bound sequential decode**. This asymmetry is the root cause of the 11–39× per-token cost gap — and it is why output length, not visual input, dominates energy.
+
+## Key Findings
+
+**Power is a model fingerprint.** Average inference power depends only on model size and architecture — not on resolution, image content, or prompt (CV < 5%). Power scales linearly with model size: `P̄ = 12.1·S + 42.2` (R² = 0.918).
+
+<p align="center">
+  <img src="assets/power_panel_a.png" width="48%" alt="Power vs. input resolution: flat across all resolutions"/>
+  <img src="assets/power_panel_b.png" width="48%" alt="Power vs. model size: linear scaling"/>
+</p>
+
+**Energy is predictable.** A linear model with five features (model size, input/output token counts, and two interaction terms) explains **98.6%** of energy variance across all models and configurations — without per-model calibration.
+
+<p align="center">
+  <img src="assets/fig6a_permodel_energy_pred.png" width="48%" alt="Per-model energy predictor: predicted vs. actual"/>
+  <img src="assets/fig6b_universal_energy_pred.png" width="48%" alt="Universal energy predictor: predicted vs. actual"/>
+</p>
+
 ## Repository Structure
 
 ```
@@ -29,6 +59,7 @@ Official code for the ACM MM 2026 paper **"Seeing is Free, Speaking is Not: Unco
 ├── plot_figures.py       # Generate paper figures from analysis outputs
 ├── scripts/
 │   └── download_coco.sh  # Download COCO 2017 val images + annotations
+├── assets/               # Paper figures used in this README
 └── requirements.txt
 ```
 
