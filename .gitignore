@@ -1,0 +1,9 @@
+# macOS and PowerPoint lock files
+.DS_Store
+~$*
+
+# paper LaTeX sources are kept outside this branch
+latex_seeing_is_free/
+
+# slide preview renders
+*_preview.png
